@@ -1,0 +1,5 @@
+column,n_rows,n_missing,pct_missing,missing_tokens,n_unique,parser,n_invalid,invalid_examples
+FIRST,4629,17,0.37,''=17,2151,text,0,
+LAST,4629,0,0.0,,3452,text,0,
+NICKNAME,4629,2033,43.92,''=2033,2028,text,0,
+URL,4629,0,0.0,,4629,url_id,0,

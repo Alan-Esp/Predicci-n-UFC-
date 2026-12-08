@@ -1,0 +1,8 @@
+column,n_rows,n_missing,pct_missing,missing_tokens,n_unique,parser,n_invalid,invalid_examples
+FIGHTER,4630,0,0.0,,4621,text,0,
+HEIGHT,4630,518,11.19,'--'=518,28,parse_height_cm,0,
+WEIGHT,4630,90,1.94,'--'=90,114,parse_weight_lbs,0,
+REACH,4630,2140,46.22,'--'=2140,28,parse_reach_cm,0,
+STANCE,4630,1023,22.1,''=1023,6,text,0,
+DOB,4630,779,16.83,'--'=779,3231,parse_dob,0,
+URL,4630,0,0.0,,4630,url_id,0,

@@ -1,0 +1,56 @@
+# Default project configuration. All tunable constants live here, not in code.
+# Split dates were confirmed by the Stage 1 data audit (DEVELOPMENT_PLAN.md section 12a).
+
+random_seed: 42
+
+data_source:
+  # Real historical data: scraped from ufcstats.com by this public repository.
+  repo: "Greco1899/scrape_ufc_stats"
+  # Pinned commit for reproducibility. Change deliberately; it invalidates downstream artifacts.
+  commit_sha: "35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1"  # 2026-11-22 data refresh
+  files:
+    - ufc_event_details.csv
+    - ufc_fight_details.csv
+    - ufc_fight_results.csv
+    - ufc_fight_stats.csv
+    - ufc_fighter_details.csv
+    - ufc_fighter_tott.csv
+
+# Chronological splits by event date (inclusive bounds). Confirmed by the Stage 1 audit.
+splits:
+  train_start: "2005-01-01"
+  train_end: "2021-12-31"
+  validation_start: "2022-01-01"
+  validation_end: "2023-12-31"
+  test_start: "2024-01-01"
+  # null = up to the last event in the data snapshot.
+  test_end: null
+
+features:
+  # Pseudo-count weight for shrinking small-sample rates toward the expanding league prior.
+  shrinkage_k: 5.0
+  recent_form_window: 3
+  elo:
+    initial_rating: 1500.0
+    k_factor: 32.0
+
+models:
+  # Expanding-window CV inside the training window: validate on each of these years.
+  cv_validation_years: [2016, 2017, 2018, 2019, 2020, 2021]
+  logistic_regression:
+    C: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+  random_forest:
+    n_estimators: [500]
+    max_depth: [4, 6, 8, 12]
+    min_samples_leaf: [10, 25, 50]
+    max_features: ["sqrt", 0.5]
+
+calibration:
+  methods: ["sigmoid", "isotonic"]
+
+evaluation:
+  bootstrap_replicates: 1000
+  ece_bins: 10
+  # Results above these trigger a mandatory leakage investigation.
+  leakage_alert_accuracy: 0.72
+  leakage_alert_auc: 0.80

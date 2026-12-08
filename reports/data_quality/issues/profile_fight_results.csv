@@ -1,0 +1,12 @@
+column,n_rows,n_missing,pct_missing,missing_tokens,n_unique,parser,n_invalid,invalid_examples
+EVENT,9040,0,0.0,,801,text,0,
+BOUT,9040,0,0.0,,8875,split_bout,0,
+OUTCOME,9040,0,0.0,,4,text,0,
+WEIGHTCLASS,9040,0,0.0,,120,text,0,
+METHOD,9040,0,0.0,,10,text,0,
+ROUND,9040,0,0.0,,5,parse_count,0,
+TIME,9040,0,0.0,,339,parse_mmss,0,
+TIME FORMAT,9040,0,0.0,,20,parse_time_format,0,
+REFEREE,9040,26,0.29,''=26,252,text,0,
+DETAILS,9040,78,0.86,''=78,4363,text,0,
+URL,9040,0,0.0,,9015,url_id,0,
