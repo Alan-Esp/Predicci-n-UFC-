@@ -50,44 +50,87 @@ def _selectors(predictor: FightPredictor, roster: pd.DataFrame) -> tuple[str | N
             )
 
     components.section(
-        "Choose the fighters", "Type to search. Filter by division to shorten the list."
+        "Choose the fighters",
+        "Type a fighter's name (or nickname) and press Enter. Accents and capitals don't matter.",
     )
     divisions = [ALL, *sorted(roster["weight_class"].unique())]
-    division = st.selectbox("Division", divisions, key="division")
-    pool = roster if division == ALL else roster[roster["weight_class"] == division]
+    division = st.selectbox("Division (optional filter)", divisions, key="division")
     labels = {
         r.fighter_id: f"{r.name}  ·  {r.weight_class}  ·  {r.ufc_fights} UFC fights"
         for r in roster.itertuples()
     }
-    options = pool["fighter_id"].tolist()
-    # Keep a selected fighter available even if the division filter would hide them.
-    for key in ("fighter_a", "fighter_b"):
-        chosen = st.session_state.get(key)
-        if chosen and chosen not in options:
-            options = [chosen, *options]
 
-    col_a, col_vs, col_b = st.columns([5, 1, 5], vertical_alignment="bottom")
+    col_a, col_vs, col_b = st.columns([5, 1, 5])
     with col_a:
-        a_id = st.selectbox(
-            "Fighter A · red corner",
-            options,
-            index=None,
-            key="fighter_a",
-            format_func=labels.get,
-            placeholder="Search a fighter…",
-        )
+        a_id = _corner_picker(predictor, roster, labels, division, "a", "Fighter A · red corner")
     with col_vs:
         components.vs_marker()
     with col_b:
-        b_id = st.selectbox(
-            "Fighter B · blue corner",
-            options,
-            index=None,
-            key="fighter_b",
-            format_func=labels.get,
-            placeholder="Search a fighter…",
-        )
+        b_id = _corner_picker(predictor, roster, labels, division, "b", "Fighter B · blue corner")
     return a_id, b_id
+
+
+def _matches(predictor: FightPredictor, roster: pd.DataFrame, query: str, division: str) -> list:
+    """Fighter ids for a search query (all fighters when empty), within the division filter."""
+    found = predictor.search(query, limit=200) if query.strip() else roster
+    if division != ALL:
+        found = found[found["weight_class"] == division]
+    return found["fighter_id"].tolist()
+
+
+def _on_search(predictor: FightPredictor, roster: pd.DataFrame, corner: str) -> None:
+    """Pressing Enter in a search box selects the best match for that corner."""
+    query = st.session_state.get(f"search_{corner}", "")
+    ids = _matches(predictor, roster, query, st.session_state.get("division", ALL))
+    if query.strip() and ids:
+        st.session_state[f"fighter_{corner}"] = ids[0]
+
+
+def _pick(corner: str, fighter_id: str) -> None:
+    st.session_state[f"fighter_{corner}"] = fighter_id
+    st.session_state[f"search_{corner}"] = ""
+
+
+def _corner_picker(
+    predictor: FightPredictor,
+    roster: pd.DataFrame,
+    labels: dict[str, str],
+    division: str,
+    corner: str,
+    title: str,
+) -> str | None:
+    query = st.text_input(
+        f"Search {title.split(' ·')[0]}",
+        key=f"search_{corner}",
+        placeholder="e.g. Pereira, Jon Jones, Bones…",
+        on_change=_on_search,
+        args=(predictor, roster, corner),
+    )
+    options = _matches(predictor, roster, query, division)
+    if query.strip():
+        if options:
+            st.caption(f"{len(options)} fighter{'s' if len(options) != 1 else ''} found")
+        else:
+            st.warning(f"No fighter matches “{query.strip()}”.")
+            for name in predictor.suggest(query):
+                fid = predictor.resolve(name)
+                st.button(
+                    f"Did you mean {name}?",
+                    key=f"sugg_{corner}_{fid}",
+                    on_click=_pick,
+                    args=(corner, fid),
+                )
+    chosen = st.session_state.get(f"fighter_{corner}")
+    if chosen and chosen not in options:
+        options = [chosen, *options]  # keep the current choice visible
+    return st.selectbox(
+        title,
+        options,
+        index=None,
+        key=f"fighter_{corner}",
+        format_func=labels.get,
+        placeholder="Select a fighter…",
+    )
 
 
 def render(predictor: FightPredictor) -> None:

@@ -8,9 +8,13 @@ downloads or invents data.
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import streamlit as st
 
-from ufc_predictor.predict.predictor import FightPredictor
+from ufc_predictor.paths import ARTIFACTS_DIR
+from ufc_predictor.predict.predictor import ArtifactsMissingError, FightPredictor
 from ufc_predictor.ui import components, theme
 from ufc_predictor.ui.views import about, matchup
 
@@ -18,15 +22,24 @@ st.set_page_config(page_title="UFC AI Fight Predictor", page_icon="🥊", layout
 theme.inject_css()
 
 
+# Loaded once per server process and shared by all sessions; the app never retrains.
 @st.cache_resource(show_spinner="Loading the trained model and fighter statistics…")
-def load_predictor() -> FightPredictor:
-    return FightPredictor()
+def load_predictor(artifacts_dir: str) -> FightPredictor:
+    root = Path(artifacts_dir)
+    return FightPredictor(
+        root / "fighter_snapshot.parquet",
+        root / "model_bundle.joblib",
+        root / "evaluation_summary.json",
+    )
 
 
 def main() -> None:
     try:
-        predictor = load_predictor()
-    except FileNotFoundError as exc:
+        # UFC_PREDICTOR_ARTIFACTS_DIR lets tests point the app at another artifacts folder.
+        predictor = load_predictor(
+            os.environ.get("UFC_PREDICTOR_ARTIFACTS_DIR", str(ARTIFACTS_DIR))
+        )
+    except ArtifactsMissingError as exc:
         components.html('<div class="hero-title">UFC AI <span>Fight</span> Predictor</div>')
         st.error(
             "The model and fighter statistics have not been built yet, so there is nothing real "
@@ -36,7 +49,7 @@ def main() -> None:
             ".venv\\Scripts\\python scripts\\train_model.py\n"
             ".venv\\Scripts\\python scripts\\evaluate_model.py\n```"
         )
-        st.caption(f"Missing file: {exc.filename}")
+        st.caption(str(exc))
         return
     except Exception as exc:  # incompatible or corrupted artifacts: never show partial data
         st.error(f"The saved model could not be loaded safely: {exc}")

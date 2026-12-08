@@ -11,14 +11,17 @@ data snapshot (a hypothetical next fight).
 
 from __future__ import annotations
 
+import difflib
 import json
 import math
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
+from ufc_predictor.data.identity import normalize_name
 from ufc_predictor.data.io import read_meta, read_table
 from ufc_predictor.explain.attribution import explain_prediction, global_importance
 from ufc_predictor.explain.narrative import (
@@ -35,6 +38,10 @@ from ufc_predictor.paths import ARTIFACTS_DIR
 
 LIMITED_HISTORY_FIGHTS = 3  # fewer previous UFC fights than this -> limited-history warning
 LONG_LAYOFF_DAYS = 730  # more than ~2 years since the last UFC fight
+
+
+class ArtifactsMissingError(FileNotFoundError):
+    """The offline pipeline has not produced the files the app needs (never faked)."""
 
 
 class PredictionError(ValueError):
@@ -133,6 +140,11 @@ class FightPredictor:
         *,
         synthetic: bool = False,
     ) -> None:
+        missing = [str(p) for p in (snapshot_path, model_path) if not Path(p).is_file()]
+        if missing:
+            raise ArtifactsMissingError(
+                "Required model artifacts are missing: " + ", ".join(missing)
+            )
         meta = read_meta(snapshot_path)
         self.snapshot_id: str = meta["snapshot_id"]
         self.n_fights: int = int(meta.get("n_bouts", 0))  # all dated fights in the data
@@ -149,12 +161,13 @@ class FightPredictor:
             else {}
         )
         self.as_of = pd.Timestamp(self.snapshot["as_of_date"].iloc[0])
-        names = self.snapshot["name"].str.casefold()
-        self._by_name = {
-            n: fid
-            for n, fid in zip(names, self.snapshot.index, strict=True)
-            if (names == n).sum() == 1
-        }
+        # Accent-, case- and punctuation-insensitive name keys for lookup and search.
+        self._norm_name = self.snapshot["name"].map(normalize_name)
+        nick = self.snapshot["nickname"].astype("string").fillna("").map(normalize_name)
+        self._search_text = self._norm_name + " " + nick
+        counts = self._norm_name.value_counts()
+        unique = self._norm_name[self._norm_name.map(counts) == 1]
+        self._by_name = dict(zip(unique.to_numpy(), unique.index, strict=True))
 
     @property
     def data_as_of(self) -> str:
@@ -176,12 +189,48 @@ class FightPredictor:
             }
         ).sort_values("name", ignore_index=True)
 
+    def search(self, query: str, limit: int = 50) -> pd.DataFrame:
+        """Fighters whose name or nickname contains every word of ``query``, best match first.
+
+        Matching ignores case, accents and punctuation ("jose aldo" finds "José Aldo").
+        Ranking: exact name, name starting with the query, a word starting with the query,
+        any other match; ties go to fighters with more UFC fights.
+        """
+        q = normalize_name(query)
+        roster = self.fighters().set_index("fighter_id", drop=False)
+        if not q:
+            return roster.head(0).reset_index(drop=True)
+        words = q.split()
+        text = self._search_text
+        hit = pd.Series(True, index=text.index)
+        for w in words:
+            hit &= text.str.contains(w, regex=False)
+        names = self._norm_name[hit]
+        rank = pd.Series(3, index=names.index)
+        rank[names.str.contains(r"(?:^| )" + re.escape(q), regex=True)] = 2
+        rank[names.str.startswith(q)] = 1
+        rank[names == q] = 0
+        out = roster.loc[names.index].assign(_rank=rank)
+        out = out.sort_values(["_rank", "ufc_fights", "name"], ascending=[True, False, True])
+        return out.drop(columns="_rank").head(limit).reset_index(drop=True)
+
+    def suggest(self, query: str, n: int = 3) -> list[str]:
+        """Closest fighter names for a query with no match (typos), e.g. 'conor mcgreggor'."""
+        q = normalize_name(query)
+        if not q:
+            return []
+        lookup = dict(
+            zip(self._norm_name.to_numpy(), self.snapshot["name"].to_numpy(), strict=True)
+        )
+        close = difflib.get_close_matches(q, list(lookup), n=n, cutoff=0.6)
+        return [lookup[c] for c in close]
+
     def resolve(self, fighter: str) -> str:
-        """Fighter id or exact (case-insensitive) name -> fighter id."""
+        """Fighter id or exact name (ignoring case and accents) -> fighter id."""
         key = str(fighter).strip()
         if key in self.snapshot.index:
             return key
-        fid = self._by_name.get(key.casefold())
+        fid = self._by_name.get(normalize_name(key))
         if fid is None:
             raise UnknownFighterError(
                 f"'{key}' is not a fighter with UFC fights in the data snapshot."

@@ -661,6 +661,13 @@ The user's Stage 2 prompt combined the planned Stage 2 (cleaning) and Stage 3 (f
 - **Real data only:** the app reads the artifacts and calls `FightPredictor`. If artifacts are missing, it shows the pipeline commands instead of any data. The synthetic-data banner is wired to `is_synthetic`. The synthetic generator itself was not built, because real data is available and the spec only requires it as a fallback.
 - **Verification:** 7 AppTest interaction tests (150 in total), and real-browser screenshots via Playwright driving the installed Chrome at 1440 px and 390 px. No page errors.
 
+## 12g. Stage 6 outcomes (integration and testing, 2026-12-08)
+
+- 177 tests pass. See `reports/testing/TESTING_REPORT.md`.
+- The end-to-end pipeline test runs on the mini league. Failure modes are tested: missing dataset, missing or corrupted model, model from another snapshot, and the app without artifacts. Test-window integrity is checked. Startup checks: no training code is imported, and the real server serves the app.
+- Fixes: explicit `ArtifactsMissingError`, pandas future-compatibility, a linear-time accent-insensitive name index.
+- User request: a name search box per corner, accent- and case-insensitive, also matching nicknames, with Enter to select and "Did you mean…?" for typos.
+
 ## 13. Risks and mitigations
 
 | Risk | Mitigation |
