@@ -633,7 +633,10 @@ The user's Stage 2 prompt combined the planned Stage 2 (cleaning) and Stage 3 (f
 - **Fix (feature spec 1.1.0):** indicators removed (30 model inputs) and `PROFILE_ATTRIBUTES` rule added. New tests check that profile missingness is never an input and that no single input wins more than 75% of the time on train (the strongest is now win rate, 57.4%).
 - **Effect:** LR CV log loss went from 0.6499 to 0.6598, which confirms the leak had inflated CV. On the 2023 holdout: LR 0.6523, RF 0.6481. RF − LR = −0.0042 (95% CI −0.017 to +0.008), not significant, so LR is selected.
 - Per-fold CV results are now saved. The RF grid was widened (best: depth 12, max_features 0.7; the top configurations are within 0.0004, so the surface is flat). Isotonic calibration was dropped.
-- The test window (2024–2026) has still not been evaluated.
+- The selection was frozen in commit `a875f18` (bundle sha256 `82fa11a14c224c60…`) and only then evaluated on the test window, once:
+  - Logistic Regression: accuracy 64.8% (95% CI 62.2–67.2%), AUC 0.693, log loss 0.636, Brier 0.223, ECE 0.037. That is below the leakage-alert bounds.
+  - Random Forest is worse on test (log loss +0.0106, CI +0.003 to +0.018), which is consistent with the choice.
+  - The model is slightly under-confident: favorites won a little more often than predicted in every confidence band. This is documented and not corrected, because the test window must not drive changes.
 
 ## 13. Risks and mitigations
 

@@ -164,7 +164,7 @@ def main() -> None:
             f"{v}\n({v / cm.sum():.0%})",
             ha="center",
             va="center",
-            color="white" if v > cm.max() / 2 else DARK,
+            color="white" if v > 0.7 * cm.max() else DARK,
         )
     ax.set_xticks([0, 1], ["Predicted B wins", "Predicted A wins"])
     ax.set_yticks([0, 1], ["B won", "A won"])
@@ -209,23 +209,23 @@ def main() -> None:
         lr.named_steps["model"].coef_[0], index=models["logistic_regression"].feature_names
     )
     top = coefs.reindex(coefs.abs().sort_values(ascending=False).index)[:15][::-1]
-    fig, ax = plt.subplots(figsize=(7, 5))
+    fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.barh(
-        [feature_by_name(n[2:]).label if n[2:] in _base_names() else n for n in top.index],
+        [_label(n) for n in top.index],
         top.to_numpy(),
         color=[RED if v > 0 else GREY for v in top],
     )
     ax.axvline(0, color=DARK, lw=1)
-    _style(ax, "Logistic Regression: standardized coefficients (top 15)")
+    _style(ax, "Logistic Regression: coefficients (top 15)")
     figs["lr_coefficients"] = _save(fig, "lr_coefficients")
 
     rf = models["random_forest"].pipeline
     imp = pd.Series(
         rf.named_steps["model"].feature_importances_, index=models["random_forest"].feature_names
     ).sort_values()[-15:]
-    fig, ax = plt.subplots(figsize=(7, 5))
+    fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.barh(
-        [feature_by_name(n[2:]).label if n[2:] in _base_names() else n for n in imp.index],
+        [_label(n) for n in imp.index],
         imp.to_numpy(),
         color=DARK,
     )
@@ -290,10 +290,11 @@ def main() -> None:
         logger.warning("LEAKAGE ALERT: test results exceed plausibility bounds; investigate.")
 
 
-def _base_names() -> set[str]:
-    from ufc_predictor.features.feature_spec import model_fighter_features
-
-    return set(model_fighter_features())
+def _label(input_name: str) -> str:
+    """Plain-English label of a model input (d_<feature> or d_<feature>_missing)."""
+    if input_name == "d_days_since_last_fight_missing":
+        return "Debut (no previous fight)"
+    return feature_by_name(input_name.removeprefix("d_")).label
 
 
 def render_report(
