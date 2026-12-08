@@ -638,6 +638,17 @@ The user's Stage 2 prompt combined the planned Stage 2 (cleaning) and Stage 3 (f
   - Random Forest is worse on test (log loss +0.0106, CI +0.003 to +0.018), which is consistent with the choice.
   - The model is slightly under-confident: favorites won a little more often than predicted in every confidence band. This is documented and not corrected, because the test window must not drive changes.
 
+## 12e. Stage 4 outcomes (prediction engine + explainable AI, 2026-12-08)
+
+- `predict/predictor.py`: `FightPredictor.predict(a, b)` returns a `PredictionResult` with names, UFC stats, exact probabilities, display percentages that sum to 100.0, a confidence band, test-period evidence for that band, factors, a summary, warnings and a disclaimer.
+- Features come from the fighter snapshot, built by the same `compute_fighter_features` used in training. The model is loaded with snapshot, feature-spec, sklearn and is-synthetic checks.
+- **Rejected requests:** unknown or ambiguous names, the same fighter twice, and men vs women matchups.
+- **Warnings:** different divisions, fewer than 3 UFC fights, more than 2 years of inactivity, and age/height/reach not recorded (treated as equal).
+- **Local explanation** (`explain/attribution.py`): for the selected LR it is exact, as coefficient × transformed input in log-odds, and it sums to the model's logit (tested). Any other model falls back to an approximate "neutralize the group" method. Global importance is a separate function that is never presented as the reason for one fight.
+- **Narrative** (`explain/narrative.py`): each factor's direction comes from its contribution, and the evidence quotes the actual values the model used. A banned-phrase list blocks causal or certain wording (tested).
+- `scripts/predict.py`: command-line demo.
+- Tests: 31 new ones (swap symmetry, same fighter, unknown fighter, cross-gender, missing statistics, limited history, exactness, wording, speed). 143 in total. A prediction takes about 8 ms.
+
 ## 13. Risks and mitigations
 
 | Risk | Mitigation |
