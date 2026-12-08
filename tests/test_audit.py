@@ -23,55 +23,146 @@ def _frame(name: str, rows: list[list[str]]) -> pd.DataFrame:
 
 
 def _stat_row(event: str, bout: str, rnd: str, fighter: str, sig: str = "5 of 10") -> list[str]:
-    return [event, bout, rnd, fighter, "0", sig, "50%", sig, "0 of 0", "---", "0", "0",
-            "0:10", sig, "0 of 0", "0 of 0", sig, "0 of 0", "0 of 0"]  # fmt: skip
+    return [
+        event,
+        bout,
+        rnd,
+        fighter,
+        "0",
+        sig,
+        "50%",
+        sig,
+        "0 of 0",
+        "---",
+        "0",
+        "0",
+        "0:10",
+        sig,
+        "0 of 0",
+        "0 of 0",
+        sig,
+        "0 of 0",
+        "0 of 0",
+    ]
 
 
 @pytest.fixture
 def tables() -> dict[str, pd.DataFrame]:
     u = "http://ufcstats.com/{}/{:016x}"
-    events = _frame("events", [
-        ["Test Event 1", u.format("event-details", 1), "January 01, 2020", "Nowhere"],
-        ["Test Event 2", u.format("event-details", 2), "February 01, 2020", "Nowhere"],
-    ])  # fmt: skip
-    results = _frame("fight_results", [
-        ["Test Event 1 ", "Alpha One vs. Bravo Two", "W/L", "Lightweight Bout", "KO/TKO ", "1",
-         "2:00", "3 Rnd (5-5-5)", "Ref", "", u.format("fight-details", 1)],
-        ["Test Event 2", "Alpha One vs. Twin Name", "L/W", "Lightweight Bout", "Submission ", "2",
-         "1:00", "3 Rnd (5-5-5)", "Ref", "", u.format("fight-details", 2)],
-        # Same bout listed under a renamed event that is missing from the events table.
-        ["Renamed Event", "Alpha One vs. Twin Name", "L/W", "Lightweight Bout", "Submission ", "2",
-         "1:00", "3 Rnd (5-5-5)", "Ref", "", u.format("fight-details", 2)],
-        # Finish time beyond the round length: inconsistent.
-        ["Test Event 2", "Bravo Two vs. Ghost Fighter", "D/D", "Lightweight Bout", "Decision ",
-         "3", "5:30", "3 Rnd (5-5-5)", "Ref", "", u.format("fight-details", 3)],
-    ])  # fmt: skip
-    stats = _frame("fight_stats", [
-        _stat_row("Test Event 1", "Alpha One vs. Bravo Two", "Round 1", "Alpha One"),
-        _stat_row("Test Event 1", "Alpha One vs. Bravo Two", "Round 1", "Bravo Two", "9 of 3"),
-        _stat_row("Test Event 2", "Alpha One vs. Twin Name", "Round 1", "Alpha One"),
-        _stat_row("Test Event 2", "Alpha One vs. Twin Name", "Round 1", "Twin Name"),
-        _stat_row("Test Event 2", "Alpha One vs. Twin Name", "Round 1", "Twin Name"),  # exact dup
-        ["Test Event 2", "Alpha One vs. Twin Name", "", "", *[""] * 15],  # blank row
-    ])  # fmt: skip
-    details = _frame("fighter_details", [
-        ["Alpha", "One", "", u.format("fighter-details", 1)],
-        ["Bravo", "Two", "", u.format("fighter-details", 2)],
-        ["Twin", "Name", "", u.format("fighter-details", 3)],
-        ["Twin", "Name", "", u.format("fighter-details", 4)],
-    ])  # fmt: skip
-    tott = _frame("fighter_tott", [
-        ["Alpha One", "5' 11\"", "155 lbs.", '72"', "Orthodox", "Jan 01, 1990",
-         u.format("fighter-details", 1)],
-        ["Bravo 2", "--", "155 lbs.", "--", "", "--", u.format("fighter-details", 2)],
-        ["Twin Name", "--", "155 lbs.", "--", "", "--", u.format("fighter-details", 3)],
-        ["Twin Name", "--", "155 lbs.", "--", "", "--", u.format("fighter-details", 4)],
-    ])  # fmt: skip
+    events = _frame(
+        "events",
+        [
+            ["Test Event 1", u.format("event-details", 1), "January 01, 2020", "Nowhere"],
+            ["Test Event 2", u.format("event-details", 2), "February 01, 2020", "Nowhere"],
+        ],
+    )
+    results = _frame(
+        "fight_results",
+        [
+            [
+                "Test Event 1 ",
+                "Alpha One vs. Bravo Two",
+                "W/L",
+                "Lightweight Bout",
+                "KO/TKO ",
+                "1",
+                "2:00",
+                "3 Rnd (5-5-5)",
+                "Ref",
+                "",
+                u.format("fight-details", 1),
+            ],
+            [
+                "Test Event 2",
+                "Alpha One vs. Twin Name",
+                "L/W",
+                "Lightweight Bout",
+                "Submission ",
+                "2",
+                "1:00",
+                "3 Rnd (5-5-5)",
+                "Ref",
+                "",
+                u.format("fight-details", 2),
+            ],
+            # Same bout listed under a renamed event that is missing from the events table.
+            [
+                "Renamed Event",
+                "Alpha One vs. Twin Name",
+                "L/W",
+                "Lightweight Bout",
+                "Submission ",
+                "2",
+                "1:00",
+                "3 Rnd (5-5-5)",
+                "Ref",
+                "",
+                u.format("fight-details", 2),
+            ],
+            # Finish time beyond the round length: inconsistent.
+            [
+                "Test Event 2",
+                "Bravo Two vs. Ghost Fighter",
+                "D/D",
+                "Lightweight Bout",
+                "Decision ",
+                "3",
+                "5:30",
+                "3 Rnd (5-5-5)",
+                "Ref",
+                "",
+                u.format("fight-details", 3),
+            ],
+        ],
+    )
+    stats = _frame(
+        "fight_stats",
+        [
+            _stat_row("Test Event 1", "Alpha One vs. Bravo Two", "Round 1", "Alpha One"),
+            _stat_row("Test Event 1", "Alpha One vs. Bravo Two", "Round 1", "Bravo Two", "9 of 3"),
+            _stat_row("Test Event 2", "Alpha One vs. Twin Name", "Round 1", "Alpha One"),
+            _stat_row("Test Event 2", "Alpha One vs. Twin Name", "Round 1", "Twin Name"),
+            _stat_row(
+                "Test Event 2", "Alpha One vs. Twin Name", "Round 1", "Twin Name"
+            ),  # exact dup
+            ["Test Event 2", "Alpha One vs. Twin Name", "", "", *[""] * 15],  # blank row
+        ],
+    )
+    details = _frame(
+        "fighter_details",
+        [
+            ["Alpha", "One", "", u.format("fighter-details", 1)],
+            ["Bravo", "Two", "", u.format("fighter-details", 2)],
+            ["Twin", "Name", "", u.format("fighter-details", 3)],
+            ["Twin", "Name", "", u.format("fighter-details", 4)],
+        ],
+    )
+    tott = _frame(
+        "fighter_tott",
+        [
+            [
+                "Alpha One",
+                "5' 11\"",
+                "155 lbs.",
+                '72"',
+                "Orthodox",
+                "Jan 01, 1990",
+                u.format("fighter-details", 1),
+            ],
+            ["Bravo 2", "--", "155 lbs.", "--", "", "--", u.format("fighter-details", 2)],
+            ["Twin Name", "--", "155 lbs.", "--", "", "--", u.format("fighter-details", 3)],
+            ["Twin Name", "--", "155 lbs.", "--", "", "--", u.format("fighter-details", 4)],
+        ],
+    )
     fight_details = results[["EVENT", "BOUT", "URL"]].copy()
     return {
-        "events": events, "fight_details": fight_details, "fight_results": results,
-        "fight_stats": stats, "fighter_details": details, "fighter_tott": tott,
-    }  # fmt: skip
+        "events": events,
+        "fight_details": fight_details,
+        "fight_results": results,
+        "fight_stats": stats,
+        "fighter_details": details,
+        "fighter_tott": tott,
+    }
 
 
 def test_column_profile_counts_missing_and_invalid() -> None:
@@ -107,9 +198,12 @@ def test_stats_audit_detects_bad_rows(tables: dict[str, pd.DataFrame]) -> None:
 
 def test_fighter_audit_detects_name_problems(tables: dict[str, pd.DataFrame]) -> None:
     summary, _ = audit.audit_fighters(
-        tables["fighter_details"], tables["fighter_tott"], tables["fight_results"],
-        tables["fight_stats"], tables["events"],
-    )  # fmt: skip
+        tables["fighter_details"],
+        tables["fighter_tott"],
+        tables["fight_results"],
+        tables["fight_stats"],
+        tables["events"],
+    )
     assert summary["ambiguous_names"] == ["Twin Name"]
     assert summary["unknown_bout_names"] == ["Ghost Fighter"]
     assert summary["n_ids_spelled_differently"] == 1  # Bravo Two vs Bravo 2

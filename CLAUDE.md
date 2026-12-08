@@ -27,7 +27,7 @@ This is an educational Streamlit app that estimates the probability of each of t
 
 - Runtime: Python 3.12, pandas, NumPy, scikit-learn, Streamlit, Plotly, joblib.
 - Support (approval requested in plan): pyarrow, PyYAML, requests.
-- Dev: pytest, ruff.
+- Dev: pytest, ruff, matplotlib (offline EDA figures only; never imported by the app).
 - Not approved yet: shap, any gradient-boosting library outside scikit-learn, any web-font CDN dependency at runtime.
 - Pinned (Stage 0): pandas 3.1.2, NumPy 2.5.5, scikit-learn 1.9.1, SciPy 1.18.1, Streamlit 1.68.0, Plotly 7.2.0, joblib 1.6.0, pyarrow 26.0.1, PyYAML 6.0.4, requests 2.34.2, pytest 9.2.0, ruff 0.17.6.
 - pandas 3: Copy-on-Write is always on (no chained assignment, so use `.loc` / `assign`), and the default string dtype is `str` (pyarrow-backed). Write code for these semantics.
@@ -64,6 +64,9 @@ This is an educational Streamlit app that estimates the probability of each of t
 - Career stats scraped from ufcstats fighter pages are **forbidden** as training features. Recompute everything from per-fight data.
 - `WEIGHT` from `ufc_fighter_tott.csv` (current weight) is not a historical feature. Height, reach and DOB (→ age at fight date) are allowed.
 - Betting odds are never used.
+- Whether a profile attribute (height, reach, stance, DOB from `fighter_tott`) is missing must never be a model input. The profile is current, and missing values mark short future careers (found in the Stage 3 audit: the fighter with missing reach lost 94.8%). A missing value becomes a neutral 0 difference.
+- Fighter listing order in the source leaks the winner. A/B orientation comes from a stable hash of the fight ID (`features/matchup.py`). `a_listed_side` exists only for leakage tests and is never a model input.
+- ufcstats.com serves a JavaScript bot challenge. Never try to bypass it.
 - Splits are by event date only: Train < Validation < Test. Never `shuffle=True`, never random K-fold. Hyperparameter search uses expanding-window CV inside Train.
 - All fitted preprocessing (imputation stats, scaling, winsorizing, Elo K, shrinkage k, calibrators) is fit only on its permitted window, inside scikit-learn pipelines where possible.
 - The calibrator is fit on Validation. **Test is used exactly once**, after model and calibrator are frozen. No decisions are made from Test results.
@@ -120,7 +123,9 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
 .venv\Scripts\python -m pip install -e .
 .venv\Scripts\python scripts\download_data.py
+.venv\Scripts\python scripts\audit_data.py
 .venv\Scripts\python scripts\build_dataset.py
+.venv\Scripts\python scripts\eda.py
 .venv\Scripts\python scripts\train_model.py
 .venv\Scripts\python scripts\evaluate_model.py
 .venv\Scripts\streamlit run app.py

@@ -614,6 +614,27 @@ Why the training rows start in 2005: round stats and control time are complete f
 | B. Heuristic disambiguation | Use weight class, career date range and DOB to pick the right same-name fighter. Drop anything still ambiguous | No extra download | Could misassign without warning. Still drops some fights |
 | C. Drop and log | Exclude the 56 fights | Simplest. Only 0.6% of fights | Those fighters' histories are missing those fights |
 
+**Decision (2026-12-08): option A approved, but it could not be carried out.** ufcstats.com now serves a JavaScript bot-challenge page ("Checking your browser…") instead of fight pages. We do not circumvent anti-bot protections. **Option C was applied instead, with a refinement:** a fight with one unresolvable name is excluded from modeling (55 of 9,013 fights, 0.6%), but it still counts in the *identified* fighter's history, including results, minutes and stats. The two same-name fighters (e.g. both *Bruno Silva*s) have no history and are absent from the app's fighter list. Option B can be revisited later if wanted.
+
+## 12c. Stage 2 outcomes (EDA + features, 2026-12-08)
+
+The user's Stage 2 prompt combined the planned Stage 2 (cleaning) and Stage 3 (features). Both are done. The synthetic-data fallback is deferred to Stage 7, where its UI banner is built; real data is available, so it is only a fallback.
+
+- **Canonical tables:** `data/interim/` (events, bouts, fighter_bouts, fighters). `validate_canonical` passes. Every dropped or altered row is in `reports/data_quality/cleaning_log.csv`.
+- **Bug found and fixed:** the 25 fights from renamed events had their round stats listed twice and were counted twice. Clean now keeps one copy and fails loudly on repeated (fight, fighter, round) rows.
+- **Features:** 29 per-fighter features and 33 antisymmetric model inputs, documented in `FEATURES.md`. Matchup dataset: `data/processed/matchups.parquet` (train 5,856 / validation 1,003 / test 1,513 model rows). App snapshot: `artifacts/fighter_snapshot.parquet` (2,775 fighters).
+- **Leakage proof:** truncation and future-scrambling invariance on real data at 7 dates (1995–2026) plus the hand-made league; same-day isolation; a fight's result doesn't affect its own features; orientation is independent of the listing order.
+- **EDA:** `reports/eda/EDA_REPORT.md`. Single-feature signals on the training split are modest, 51–57% (win rate 57.4%, Elo 56.5%, younger fighter 56.5%), which is consistent with no leakage.
+- Added dev dependency: matplotlib 3.11.2 (offline EDA figures only).
+
+## 12d. Stage 3 audit (model development, 2026-12-08)
+
+- **Leak found before the test window was used.** Missing-value indicators for reach, height and age came from the *current* fighter profile. Missing reach marks fighters whose careers later turned out short: in training, the fighter with missing reach lost 94.8%. It was the largest LR coefficient (−0.79).
+- **Fix (feature spec 1.1.0):** indicators removed (30 model inputs) and `PROFILE_ATTRIBUTES` rule added. New tests check that profile missingness is never an input and that no single input wins more than 75% of the time on train (the strongest is now win rate, 57.4%).
+- **Effect:** LR CV log loss went from 0.6499 to 0.6598, which confirms the leak had inflated CV. On the 2023 holdout: LR 0.6523, RF 0.6481. RF − LR = −0.0042 (95% CI −0.017 to +0.008), not significant, so LR is selected.
+- Per-fold CV results are now saved. The RF grid was widened (best: depth 12, max_features 0.7; the top configurations are within 0.0004, so the surface is flat). Isotonic calibration was dropped.
+- The test window (2024–2026) has still not been evaluated.
+
 ## 13. Risks and mitigations
 
 | Risk | Mitigation |

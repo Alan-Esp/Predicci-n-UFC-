@@ -464,9 +464,12 @@ def run_audit(tables: dict[str, pd.DataFrame], snapshot_date: date) -> AuditResu
     s, i = audit_stats(tables["fight_stats"], tables["fight_results"])
     result.summary["stats"], result.issues = s, {**result.issues, **i}
     s, i = audit_fighters(
-        tables["fighter_details"], tables["fighter_tott"], tables["fight_results"],
-        tables["fight_stats"], tables["events"],
-    )  # fmt: skip
+        tables["fighter_details"],
+        tables["fighter_tott"],
+        tables["fight_results"],
+        tables["fight_stats"],
+        tables["events"],
+    )
     result.summary["fighters"], result.issues = s, {**result.issues, **i}
     result.issues.update(
         audit_coverage(

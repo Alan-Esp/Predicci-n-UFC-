@@ -62,6 +62,7 @@ class ModelConfig:
 @dataclass(frozen=True)
 class CalibrationConfig:
     methods: tuple[str, ...]
+    selection_split_date: date
 
 
 @dataclass(frozen=True)
@@ -146,7 +147,12 @@ def _build(raw: dict[str, Any]) -> ProjectConfig:
             logistic_regression=dict(mdl["logistic_regression"]),
             random_forest=dict(mdl["random_forest"]),
         ),
-        calibration=CalibrationConfig(methods=tuple(raw["calibration"]["methods"])),
+        calibration=CalibrationConfig(
+            methods=tuple(raw["calibration"]["methods"]),
+            selection_split_date=_parse_date(
+                raw["calibration"]["selection_split_date"], "calibration.selection_split_date"
+            ),
+        ),
         evaluation=EvaluationConfig(
             bootstrap_replicates=int(ev["bootstrap_replicates"]),
             ece_bins=int(ev["ece_bins"]),
@@ -186,6 +192,9 @@ def _validate(config: ProjectConfig) -> None:
         raise ConfigError("features.recent_form_window must be >= 1")
     if config.features.elo.k_factor <= 0:
         raise ConfigError("features.elo.k_factor must be > 0")
+
+    if not (s.validation_start < config.calibration.selection_split_date <= s.validation_end):
+        raise ConfigError("calibration.selection_split_date must lie inside the validation window")
 
     allowed = {"sigmoid", "isotonic"}
     if not config.calibration.methods or not set(config.calibration.methods) <= allowed:

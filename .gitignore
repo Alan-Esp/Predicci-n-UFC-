@@ -13,11 +13,9 @@ data/processed/*
 data/synthetic/*
 !data/**/.gitkeep
 
-# Generated artifacts and reports (reproducible from the pipeline).
+# Generated model artifacts (reproducible from the pipeline). Reports are committed.
 artifacts/*
 !artifacts/.gitkeep
-reports/evaluation/*
-!reports/evaluation/.gitkeep
 
 # Notebooks checkpoints
 .ipynb_checkpoints/

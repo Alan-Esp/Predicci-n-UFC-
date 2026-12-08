@@ -80,10 +80,16 @@ def render_report(result: AuditResult, manifest: dict) -> str:
         w(f"- {k}: {v}")
 
     w("\n## 4. Fight results\n")
-    for k in ["n_result_rows", "n_invalid_outcomes", "n_rows_event_not_in_events_table",
-              "events_not_in_events_table", "n_duplicate_fight_urls",
-              "n_duplicate_fight_urls_explained_by_renamed_event", "n_duplicate_event_bout_pairs",
-              "n_inconsistent_finish"]:  # fmt: skip
+    for k in [
+        "n_result_rows",
+        "n_invalid_outcomes",
+        "n_rows_event_not_in_events_table",
+        "events_not_in_events_table",
+        "n_duplicate_fight_urls",
+        "n_duplicate_fight_urls_explained_by_renamed_event",
+        "n_duplicate_event_bout_pairs",
+        "n_inconsistent_finish",
+    ]:
         w(f"- {k}: {rs[k]}")
     w("\n### Outcomes (first listed / second listed)\n")
     w(md_counts(rs["outcome_counts"], "outcome"))

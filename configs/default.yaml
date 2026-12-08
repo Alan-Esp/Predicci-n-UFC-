@@ -40,13 +40,18 @@ models:
   logistic_regression:
     C: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
   random_forest:
-    n_estimators: [500]
-    max_depth: [4, 6, 8, 12]
+    n_estimators: [300]
+    # Widened after the first run selected values on the grid edge (depth 12, features 0.5).
+    max_depth: [6, 8, 12, 16, null]
     min_samples_leaf: [10, 25, 50]
-    max_features: ["sqrt", 0.5]
+    max_features: ["sqrt", 0.5, 0.7]
 
 calibration:
-  methods: ["sigmoid", "isotonic"]
+  # Isotonic was dropped: with ~500 calibration fights it overfit (holdout log loss 0.72-0.78).
+  methods: ["sigmoid"]
+  # Calibrators are fitted on validation fights before this date and compared on the rest of
+  # the validation window; the chosen method is then refitted on the whole validation window.
+  selection_split_date: "2023-01-01"
 
 evaluation:
   bootstrap_replicates: 1000

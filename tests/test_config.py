@@ -29,7 +29,7 @@ def test_default_config_loads() -> None:
     assert config.splits.train_end < config.splits.validation_start
     assert config.splits.validation_end < config.splits.test_start
     assert config.splits.test_start == date(2024, 1, 1)
-    assert set(config.calibration.methods) == {"sigmoid", "isotonic"}
+    assert set(config.calibration.methods) <= {"sigmoid", "isotonic"}
 
 
 def test_missing_file_raises(tmp_path: Path) -> None:

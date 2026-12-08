@@ -1,0 +1,157 @@
+table,key,reason,detail
+bouts,de1a3734be60e6a1,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,944b929130b23c2a,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,7cbfeba85f86d1bf,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,114d2f6fcd3f6f00,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,202c47db69768356,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,8a884a7930d75ca9,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,07a378b257aad5a9,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,352839a03b428e74,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,9474f64347aade7a,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,3dc1a6335d890650,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,d822ebc7dbc6c259,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,a1e193425e716b42,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,c4a6174b0698652e,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,3dd2fde7bff79c51,duplicate listing (renamed event),UFC Fight Night: Lopes vs. Silva
+bouts,b395c89e19a3fec4,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,697efaf0d162e877,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,c0ca4c201d086ea8,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,2e1435c160bfe8b2,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,a5d76e93a5052e3f,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,79f03eca3fe5cdb3,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,7a0813ec0fadc84e,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,5d3e046b6bcd49f5,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,bcec26b425194e40,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,58b2fdad7af9be02,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,11318a7807cee8ca,duplicate listing (renamed event),UFC Fight Night: Grasso vs. Shevchenko 2
+bouts,abf5f4d6f777cf7b,event not in events table (no date),UFC - Road to UFC 4.6
+bouts,16523b1bec3cd7b0,event not in events table (no date),UFC - Road to UFC 4.6
+bouts,c67473192bda50d8,ambiguous fighter name,Michael McDonald
+bouts,556952a9520d0ae0,ambiguous fighter name,Michael McDonald
+bouts,52f77a9f9eb66ab7,ambiguous fighter name,Michael McDonald
+bouts,33a93002fef6c89d,ambiguous fighter name,Michael McDonald
+bouts,3dbf17b9946d26db,ambiguous fighter name,Michael McDonald
+bouts,8e41d022b55277ae,ambiguous fighter name,Michael McDonald
+bouts,00566b4d89565373,ambiguous fighter name,Michael McDonald
+bouts,a19d619f1b9bee7b,ambiguous fighter name,Michael McDonald
+bouts,18cdc16fc7ab7ce1,ambiguous fighter name,Joey Gomez
+bouts,08c6b88ac22717ed,ambiguous fighter name,Michael McDonald
+bouts,187681b2843174b5,ambiguous fighter name,Joey Gomez
+bouts,c2bcdcc472228768,ambiguous fighter name,Mike Davis
+bouts,57ff0eb2351979c4,ambiguous fighter name,Bruno Silva
+bouts,6a0217099efee13f,ambiguous fighter name,Mike Davis
+bouts,1a2d13834696c4ab,ambiguous fighter name,Bruno Silva
+bouts,dbb5d682a2d7f584,ambiguous fighter name,Bruno Silva
+bouts,031e6624f96aceb8,ambiguous fighter name,Mike Davis
+bouts,55bf7f19a132e0fc,ambiguous fighter name,Bruno Silva
+bouts,b381dc272b32ce03,ambiguous fighter name,Bruno Silva
+bouts,bb1ac382e0277b3f,ambiguous fighter name,Bruno Silva
+bouts,fefa96b6d939ffea,ambiguous fighter name,Bruno Silva
+bouts,9039762cb9f4abdb,ambiguous fighter name,Bruno Silva
+bouts,226884e46a10865d,ambiguous fighter name,Bruno Silva
+bouts,38b6ef176439c39b,ambiguous fighter name,Bruno Silva
+bouts,330506571d2778b1,ambiguous fighter name,Mike Davis
+bouts,c3af2b6ab1262fef,ambiguous fighter name,Bruno Silva
+bouts,d00d5ef4ae0ac01b,ambiguous fighter name,Bruno Silva
+bouts,9124740fe7816d70,ambiguous fighter name,Bruno Silva
+bouts,539732694ab2c8d6,ambiguous fighter name,Bruno Silva
+bouts,0494ebcee93e717b,ambiguous fighter name,Jean Silva
+bouts,4f20f3ada1489823,ambiguous fighter name,Mike Davis
+bouts,77992b8727382373,ambiguous fighter name,Bruno Silva
+bouts,2b7883b304b3df1c,ambiguous fighter name,Jean Silva
+bouts,54de03e04f571735,ambiguous fighter name,Jean Silva
+bouts,94541dd979e0b4bd,ambiguous fighter name,Bruno Silva
+bouts,781a2ea50f5ae68f,unknown fighter name,Rafael Cerquiera
+bouts,bde635a4f345bc3e,ambiguous fighter name,Bruno Silva
+bouts,1a635a5e4551e7d5,ambiguous fighter name,Bruno Silva
+bouts,775788423f5eeb99,ambiguous fighter name,Mike Davis
+bouts,b6475543ab6d20c9,unknown fighter name,Rafael Cerquiera
+bouts,8ef7723b6a8b45e1,ambiguous fighter name,Jean Silva
+bouts,8c540eb4afe8c43e,ambiguous fighter name,Jean Silva
+bouts,6ecfa439ef900bcc,ambiguous fighter name,Bruno Silva
+bouts,b6a87389bdc36a00,ambiguous fighter name,Bruno Silva
+bouts,7f33fbdc35afd721,ambiguous fighter name,Mike Davis
+bouts,3d6571790c21527c,unknown fighter name,Rafael Cerquiera
+bouts,de1a3734be60e6a1,ambiguous fighter name,Jean Silva
+bouts,668a44403a130043,ambiguous fighter name,Bruno Silva
+bouts,836a188a90e479a5,ambiguous fighter name,Jean Silva
+bouts,fc9168fd102e2e66,ambiguous fighter name,Bruno Silva
+bouts,2e7f8d0ad385876d,ambiguous fighter name,Victor Valenzuela
+bouts,20d74ed23d3e9b3a,ambiguous fighter name,Bruno Silva
+bouts,3859314324918eeb,ambiguous fighter name,Mike Davis
+bouts,034c04e480d87b8f,ambiguous fighter name,Jean Silva
+bouts,041f9b7dd3542fa6,ambiguous fighter name,Anthony Romero
+fight_stats,UFC - Ultimate Brazil | Cesar Marscucci vs. Paulo Santos,blank stats row,
+fight_stats,UFC - Ultimate Brazil | Cesar Marscucci vs. Paulo Santos,blank stats row,
+fight_stats,UFC 17: Redemption | Andre Roberts vs. Harry Moskowitz,blank stats row,
+fight_stats,UFC 17: Redemption | Andre Roberts vs. Harry Moskowitz,blank stats row,
+fight_stats,UFC 16: Battle in the Bayou | Chris Brennan vs. Courtney Turner,blank stats row,
+fight_stats,UFC 16: Battle in the Bayou | Chris Brennan vs. Courtney Turner,blank stats row,
+fight_stats,UFC 16: Battle in the Bayou | Laverne Clark vs. Josh Stuart,blank stats row,
+fight_stats,UFC 16: Battle in the Bayou | Laverne Clark vs. Josh Stuart,blank stats row,
+fight_stats,UFC 12: Judgement Day | Justin Martin vs. Eric Martin,blank stats row,
+fight_stats,UFC 12: Judgement Day | Justin Martin vs. Eric Martin,blank stats row,
+fight_stats,UFC 12: Judgement Day | Nick Sanzo vs. Jackie Lee,blank stats row,
+fight_stats,UFC 12: Judgement Day | Nick Sanzo vs. Jackie Lee,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '96 | Tai Bowden vs. Jack Nilson,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '96 | Tai Bowden vs. Jack Nilson,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '96 | Steve Nelmark vs. Marcus Bossett,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '96 | Steve Nelmark vs. Marcus Bossett,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '96 | Mark Hall vs. Felix Lee Mitchell,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '96 | Mark Hall vs. Felix Lee Mitchell,blank stats row,
+fight_stats,UFC 11: The Proving Ground | Roberto Traven vs. Dave Berry,blank stats row,
+fight_stats,UFC 11: The Proving Ground | Roberto Traven vs. Dave Berry,blank stats row,
+fight_stats,UFC 11: The Proving Ground | Scott Ferrozzo vs. Sam Fulton,blank stats row,
+fight_stats,UFC 11: The Proving Ground | Scott Ferrozzo vs. Sam Fulton,blank stats row,
+fight_stats,UFC 10: The Tournament | Sam Adkins vs. Felix Lee Mitchell,blank stats row,
+fight_stats,UFC 10: The Tournament | Sam Adkins vs. Felix Lee Mitchell,blank stats row,
+fight_stats,UFC 8: David vs Goliath | Sam Adkins vs. Keith Mielke,blank stats row,
+fight_stats,UFC 8: David vs Goliath | Sam Adkins vs. Keith Mielke,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '95 | Mark Hall vs. Trent Jenkins,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '95 | Mark Hall vs. Trent Jenkins,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '95 | Joe Charles vs. Scott Bessac,blank stats row,
+fight_stats,UFC - Ultimate Ultimate '95 | Joe Charles vs. Scott Bessac,blank stats row,
+fight_stats,UFC 7: The Brawl in Buffalo | Onassis Parungao vs. Francesco Maturi,blank stats row,
+fight_stats,UFC 7: The Brawl in Buffalo | Onassis Parungao vs. Francesco Maturi,blank stats row,
+fight_stats,UFC 7: The Brawl in Buffalo | Joel Sutton vs. Geza Kalman,blank stats row,
+fight_stats,UFC 7: The Brawl in Buffalo | Joel Sutton vs. Geza Kalman,blank stats row,
+fight_stats,UFC 6: Clash of the Titans | Anthony Macias vs. He-Man Gipson,blank stats row,
+fight_stats,UFC 6: Clash of the Titans | Anthony Macias vs. He-Man Gipson,blank stats row,
+fight_stats,UFC 6: Clash of the Titans | Joel Sutton vs. Jack McGlaughlin,blank stats row,
+fight_stats,UFC 6: Clash of the Titans | Joel Sutton vs. Jack McGlaughlin,blank stats row,
+fight_stats,UFC 4: Revenge of the Warriors | Marcus Bossett vs. Eldo Xavier Dias,blank stats row,
+fight_stats,UFC 4: Revenge of the Warriors | Marcus Bossett vs. Eldo Xavier Dias,blank stats row,
+fight_stats,UFC 4: Revenge of the Warriors | Joe Charles vs. Kevin Rosier,blank stats row,
+fight_stats,UFC 4: Revenge of the Warriors | Joe Charles vs. Kevin Rosier,blank stats row,
+fight_stats,UFC - Ultimate Japan | Kazushi Sakuraba vs. Marcus Silveira,one stats key covers several bouts; stats discarded,
+fight_stats,07a378b257aad5a9,stats listed under two event names; one copy kept,
+fight_stats,11318a7807cee8ca,stats listed under two event names; one copy kept,
+fight_stats,114d2f6fcd3f6f00,stats listed under two event names; one copy kept,
+fight_stats,202c47db69768356,stats listed under two event names; one copy kept,
+fight_stats,2e1435c160bfe8b2,stats listed under two event names; one copy kept,
+fight_stats,352839a03b428e74,stats listed under two event names; one copy kept,
+fight_stats,3dc1a6335d890650,stats listed under two event names; one copy kept,
+fight_stats,3dd2fde7bff79c51,stats listed under two event names; one copy kept,
+fight_stats,58b2fdad7af9be02,stats listed under two event names; one copy kept,
+fight_stats,5d3e046b6bcd49f5,stats listed under two event names; one copy kept,
+fight_stats,697efaf0d162e877,stats listed under two event names; one copy kept,
+fight_stats,79f03eca3fe5cdb3,stats listed under two event names; one copy kept,
+fight_stats,7a0813ec0fadc84e,stats listed under two event names; one copy kept,
+fight_stats,7cbfeba85f86d1bf,stats listed under two event names; one copy kept,
+fight_stats,8a884a7930d75ca9,stats listed under two event names; one copy kept,
+fight_stats,944b929130b23c2a,stats listed under two event names; one copy kept,
+fight_stats,9474f64347aade7a,stats listed under two event names; one copy kept,
+fight_stats,a1e193425e716b42,stats listed under two event names; one copy kept,
+fight_stats,a5d76e93a5052e3f,stats listed under two event names; one copy kept,
+fight_stats,b395c89e19a3fec4,stats listed under two event names; one copy kept,
+fight_stats,bcec26b425194e40,stats listed under two event names; one copy kept,
+fight_stats,c0ca4c201d086ea8,stats listed under two event names; one copy kept,
+fight_stats,c4a6174b0698652e,stats listed under two event names; one copy kept,
+fight_stats,d822ebc7dbc6c259,stats listed under two event names; one copy kept,
+fight_stats,de1a3734be60e6a1,stats listed under two event names; one copy kept,
+fighters,a1a91dbf41a029c4,tott attributes discarded: tott row names a different person,Tina Black vs tott 'Valesca Machado'
+fighters,bc7f4b2d4c2724a2,tott attributes discarded: tott row names a different person,Tyrell Fortune vs tott 'Regina Malpica'
+fighters,4e30f2761b6bd3b5,tott attributes discarded: tott row names a different person,Henrique Da Silva Lopes vs tott 'Jose Montanha'
+fighters,ccf25f81fcdaecb4,tott attributes discarded: tott row names a different person,John Mitchell vs tott 'Alexander Trujillo'
+fighters,1f8cd7634e8286ff,tott attributes discarded: tott row names a different person,Jose Montanha vs tott 'Henrique Da Silva Lopes'
+fighters,be5fd2ae27d20842,tott attributes discarded: tott row names a different person,Regezhen vs tott 'Gezhen Re'

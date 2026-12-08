@@ -1,0 +1,195 @@
+{
+  "snapshot_id": "35c0f2295ca3",
+  "total_fights": 9013,
+  "resolved_fights": 8958,
+  "unique_fighters": 2775,
+  "outcomes": {
+    "win": 8856,
+    "nc": 90,
+    "draw": 67
+  },
+  "methods": {
+    "DEC": 4113,
+    "KO/TKO": 2979,
+    "SUB": 1740,
+    "DQ": 24
+  },
+  "more_experienced_wins": 0.5312184279652455,
+  "debutant_loses": 0.5974842767295597,
+  "single_feature_signal": [
+    {
+      "feature": "Win rate",
+      "group": "Record",
+      "fights_compared": 4919,
+      "higher_value_won": "57.4%"
+    },
+    {
+      "feature": "Elo rating",
+      "group": "Opponent quality",
+      "fights_compared": 5442,
+      "higher_value_won": "56.5%"
+    },
+    {
+      "feature": "Title fights",
+      "group": "Experience",
+      "fights_compared": 1713,
+      "higher_value_won": "55.9%"
+    },
+    {
+      "feature": "Recent form",
+      "group": "Recent form",
+      "fights_compared": 4141,
+      "higher_value_won": "55.0%"
+    },
+    {
+      "feature": "Current streak",
+      "group": "Recent form",
+      "fights_compared": 4010,
+      "higher_value_won": "54.8%"
+    },
+    {
+      "feature": "Striking defense",
+      "group": "Striking defense",
+      "fights_compared": 5486,
+      "higher_value_won": "54.5%"
+    },
+    {
+      "feature": "Significant strikes landed per minute",
+      "group": "Striking output",
+      "fights_compared": 5486,
+      "higher_value_won": "53.6%"
+    },
+    {
+      "feature": "Takedowns per 15 minutes",
+      "group": "Grappling",
+      "fights_compared": 5469,
+      "higher_value_won": "53.6%"
+    },
+    {
+      "feature": "Takedown defense",
+      "group": "Takedown defense",
+      "fights_compared": 5274,
+      "higher_value_won": "53.2%"
+    },
+    {
+      "feature": "UFC fights",
+      "group": "Experience",
+      "fights_compared": 4949,
+      "higher_value_won": "53.1%"
+    },
+    {
+      "feature": "Minutes in the cage",
+      "group": "Experience",
+      "fights_compared": 5430,
+      "higher_value_won": "52.9%"
+    },
+    {
+      "feature": "Striking accuracy",
+      "group": "Striking output",
+      "fights_compared": 5484,
+      "higher_value_won": "52.9%"
+    },
+    {
+      "feature": "Reach (cm)",
+      "group": "Physical",
+      "fights_compared": 4500,
+      "higher_value_won": "52.8%"
+    },
+    {
+      "feature": "Southpaw stance",
+      "group": "Physical",
+      "fights_compared": 1841,
+      "higher_value_won": "52.7%"
+    },
+    {
+      "feature": "Strength of past opponents",
+      "group": "Opponent quality",
+      "fights_compared": 5325,
+      "higher_value_won": "52.5%"
+    },
+    {
+      "feature": "Control time share",
+      "group": "Grappling",
+      "fights_compared": 5486,
+      "higher_value_won": "52.2%"
+    },
+    {
+      "feature": "Switch stance",
+      "group": "Physical",
+      "fights_compared": 429,
+      "higher_value_won": "52.0%"
+    },
+    {
+      "feature": "Average fight duration (min)",
+      "group": "Experience",
+      "fights_compared": 5430,
+      "higher_value_won": "51.8%"
+    },
+    {
+      "feature": "Height (cm)",
+      "group": "Physical",
+      "fights_compared": 4847,
+      "higher_value_won": "51.8%"
+    },
+    {
+      "feature": "Takedown accuracy",
+      "group": "Grappling",
+      "fights_compared": 5231,
+      "higher_value_won": "51.6%"
+    },
+    {
+      "feature": "Knockout wins per fight",
+      "group": "Finishing power",
+      "fights_compared": 5185,
+      "higher_value_won": "51.3%"
+    },
+    {
+      "feature": "Knockdowns per 15 minutes",
+      "group": "Striking output",
+      "fights_compared": 5445,
+      "higher_value_won": "51.1%"
+    },
+    {
+      "feature": "Submission attempts per 15 minutes",
+      "group": "Grappling",
+      "fights_compared": 5454,
+      "higher_value_won": "50.7%"
+    },
+    {
+      "feature": "Submission wins per fight",
+      "group": "Finishing power",
+      "fights_compared": 5160,
+      "higher_value_won": "50.5%"
+    },
+    {
+      "feature": "Days since last fight",
+      "group": "Activity",
+      "fights_compared": 4089,
+      "higher_value_won": "48.7%"
+    },
+    {
+      "feature": "Significant strikes absorbed per minute",
+      "group": "Striking defense",
+      "fights_compared": 5484,
+      "higher_value_won": "44.8%"
+    },
+    {
+      "feature": "Knockout losses per fight",
+      "group": "Durability",
+      "fights_compared": 5151,
+      "higher_value_won": "44.8%"
+    },
+    {
+      "feature": "Age",
+      "group": "Age",
+      "fights_compared": 5812,
+      "higher_value_won": "43.5%"
+    },
+    {
+      "feature": "UFC debut",
+      "group": "Experience",
+      "fights_compared": 1113,
+      "higher_value_won": "40.3%"
+    }
+  ]
+}
