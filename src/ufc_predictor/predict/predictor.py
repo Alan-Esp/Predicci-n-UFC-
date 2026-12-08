@@ -135,6 +135,7 @@ class FightPredictor:
     ) -> None:
         meta = read_meta(snapshot_path)
         self.snapshot_id: str = meta["snapshot_id"]
+        self.n_fights: int = int(meta.get("n_bouts", 0))  # all dated fights in the data
         self.is_synthetic = synthetic
         self.snapshot = read_table(
             snapshot_path, expect_synthetic=synthetic, snapshot_id=self.snapshot_id
@@ -154,6 +155,11 @@ class FightPredictor:
             for n, fid in zip(names, self.snapshot.index, strict=True)
             if (names == n).sum() == 1
         }
+
+    @property
+    def data_as_of(self) -> str:
+        """Date of the last event in the data snapshot."""
+        return str((self.as_of - pd.Timedelta(days=1)).date())
 
     # ------------------------------------------------------------------ lookup
     def fighters(self) -> pd.DataFrame:
@@ -184,9 +190,7 @@ class FightPredictor:
 
     def fighter_stats(self, fighter: str) -> FighterStats:
         r = self.snapshot.loc[self.resolve(fighter)]
-        stance = (
-            "Southpaw" if r["is_southpaw"] == 1 else ("Switch" if r["is_switch"] == 1 else None)
-        )
+        stance = None if pd.isna(r["stance"]) else str(r["stance"])
         last = r["last_fight_date"]
         return FighterStats(
             fighter_id=str(r["fighter_id"]),
@@ -304,7 +308,7 @@ class FightPredictor:
             warnings=tuple(self._warnings(a, b)),
             disclaimer=DISCLAIMER,
             explanation_method=attribution.method,
-            data_as_of=str((self.as_of - pd.Timedelta(days=1)).date()),
+            data_as_of=self.data_as_of,
             is_synthetic=self.is_synthetic,
             model_name=self.model.name,
             extra={"model_inputs": row[self.model.feature_names].iloc[0].to_dict()},

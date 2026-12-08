@@ -130,7 +130,15 @@ def main() -> None:
         tables.fighter_bouts, tables.bouts, tables.fighters, config.features
     )
     validate_fighter_features(snap, max_age=100)
-    write_table(snap, ARTIFACTS_DIR / "fighter_snapshot.parquet", **feat_meta)
+    snap_meta = {
+        **meta,
+        "extra": {
+            "feature_spec_version": FEATURE_SPEC_VERSION,
+            "n_bouts": len(tables.bouts),
+            "last_event_date": str(tables.bouts["event_date"].max().date()),
+        },
+    }
+    write_table(snap, ARTIFACTS_DIR / "fighter_snapshot.parquet", **snap_meta)
 
     DATA_QUALITY_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     tables.log.to_frame().to_csv(DATA_QUALITY_REPORTS_DIR / "cleaning_log.csv", index=False)

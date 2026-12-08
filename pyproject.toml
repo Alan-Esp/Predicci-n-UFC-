@@ -38,6 +38,9 @@ ignore = [
     "RUF001", # typographic dashes/minus signs in report text are intentional
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"src/ufc_predictor/ui/theme.py" = ["E501"]  # CSS declarations are kept one rule per line
+
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 

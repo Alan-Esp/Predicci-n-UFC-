@@ -60,6 +60,10 @@ def build_fighter_snapshot(
             "name": [info.loc[i, "name"] for i in ids],
             "nickname": [info.loc[i, "nickname"] for i in ids],
             "last_weight_class": last.loc[ids, "weight_class"].to_numpy(),
+            # Display only (not a model input); None when the profile has no stance.
+            "stance": [
+                info.loc[i, "stance"] if pd.notna(info.loc[i, "stance"]) else None for i in ids
+            ],
             "gender": last.loc[ids, "gender"].to_numpy(),
             "as_of_date": as_of,
         }

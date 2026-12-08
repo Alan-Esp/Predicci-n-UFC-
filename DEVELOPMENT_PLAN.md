@@ -649,6 +649,18 @@ The user's Stage 2 prompt combined the planned Stage 2 (cleaning) and Stage 3 (f
 - `scripts/predict.py`: command-line demo.
 - Tests: 31 new ones (swap symmetry, same fighter, unknown fighter, cross-gender, missing statistics, limited history, exactness, wording, speed). 143 in total. A prediction takes about 8 ms.
 
+## 12f. Stage 5 outcomes (Streamlit dashboard, 2026-12-08)
+
+- `app.py` (thin), `ui/theme.py`, `ui/components.py`, `ui/charts.py`, `ui/views/{matchup,about}.py` and `.streamlit/config.toml`.
+- **Tabs:**
+  - *Fight predictor:* featured matchups, division filter, searchable A/B selectors, fighter cards, comparison, predict button, prediction, "Why does the AI predict this?".
+  - *How the AI works:* central message, 4 steps, global importance clearly labeled as general.
+  - *Model & data:* test accuracy with CI, reliability by confidence band, data source, limitations.
+- **Colors:** red corner `#E0242F` and blue corner `#3D8BEF`, validated with the dataviz palette checker on the dark surface (CVD ΔE 28, contrast ≥ 3:1). No official UFC branding.
+- The comparison is responsive HTML/CSS, because the Plotly version overlapped labels on phones. Probability, factor, global-importance and reliability charts use Plotly.
+- **Real data only:** the app reads the artifacts and calls `FightPredictor`. If artifacts are missing, it shows the pipeline commands instead of any data. The synthetic-data banner is wired to `is_synthetic`. The synthetic generator itself was not built, because real data is available and the spec only requires it as a fallback.
+- **Verification:** 7 AppTest interaction tests (150 in total), and real-browser screenshots via Playwright driving the installed Chrome at 1440 px and 390 px. No page errors.
+
 ## 13. Risks and mitigations
 
 | Risk | Mitigation |
