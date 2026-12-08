@@ -1,0 +1,608 @@
+{
+  "_about": "Real values exported by scripts/export_video_data.py. Do not edit by hand.",
+  "exported_at_utc": "2026-12-08T22:26:26+00:00",
+  "app_name": "UFC AI Fight Predictor",
+  "central_message": "Machine Learning learns from historical data, identifies patterns, and uses those patterns to estimate the probability of future outcomes.",
+  "disclaimer": "Educational demonstration. Probabilities are estimates, not guaranteed outcomes. Not a betting system. Not affiliated with or endorsed by the UFC.",
+  "data_source": "ufcstats.com via the open Greco1899/scrape_ufc_stats dataset",
+  "dataset": {
+    "first_event": "1994-03-11",
+    "last_event": "2026-11-21",
+    "fights": 9013,
+    "fighters": 2775,
+    "fights_per_year": {
+      "1994": 31,
+      "1995": 40,
+      "1996": 43,
+      "1997": 41,
+      "1998": 25,
+      "1999": 44,
+      "2000": 43,
+      "2001": 40,
+      "2002": 53,
+      "2003": 41,
+      "2004": 39,
+      "2005": 80,
+      "2006": 158,
+      "2007": 171,
+      "2008": 201,
+      "2009": 215,
+      "2010": 253,
+      "2011": 300,
+      "2012": 341,
+      "2013": 386,
+      "2014": 503,
+      "2015": 473,
+      "2016": 493,
+      "2017": 457,
+      "2018": 474,
+      "2019": 516,
+      "2020": 456,
+      "2021": 509,
+      "2022": 511,
+      "2023": 520,
+      "2024": 517,
+      "2025": 520,
+      "2026": 519
+    },
+    "how_fights_end_pct": {
+      "DEC": 46.4,
+      "KO/TKO": 33.6,
+      "SUB": 19.6
+    },
+    "stats_per_fighter": 29
+  },
+  "training": {
+    "learned_from": [
+      "2005-02-05",
+      "2021-12-18",
+      5856
+    ],
+    "checked_on": [
+      "2022-01-15",
+      "2023-12-16",
+      1003
+    ],
+    "tested_on": [
+      "2024-01-13",
+      "2026-11-21",
+      1513
+    ],
+    "models_compared": [
+      "Logistic Regression",
+      "Random Forest"
+    ],
+    "selected_model": "Logistic Regression",
+    "why_selected": "As accurate as the Random Forest, and it can explain each prediction exactly."
+  },
+  "results": {
+    "test_fights": 1513,
+    "accuracy_pct": 64.8,
+    "accuracy_ci95_pct": [
+      62.2,
+      67.2
+    ],
+    "coin_flip_accuracy_pct": 47.9,
+    "confidence_bands": [
+      {
+        "label": "close to a coin flip",
+        "fights": 371,
+        "model_said_pct": 52.5,
+        "favorite_won_pct": 56.1
+      },
+      {
+        "label": "slight edge",
+        "fights": 650,
+        "model_said_pct": 59.8,
+        "favorite_won_pct": 63.4
+      },
+      {
+        "label": "clear edge",
+        "fights": 375,
+        "model_said_pct": 69.2,
+        "favorite_won_pct": 70.1
+      },
+      {
+        "label": "strong favorite",
+        "fights": 117,
+        "model_said_pct": 78.4,
+        "favorite_won_pct": 83.8
+      }
+    ]
+  },
+  "what_the_model_looks_at_in_general": [
+    {
+      "group": "Experience",
+      "share_pct": 21.1
+    },
+    {
+      "group": "Grappling",
+      "share_pct": 15.4
+    },
+    {
+      "group": "Striking defense",
+      "share_pct": 11.3
+    },
+    {
+      "group": "Age",
+      "share_pct": 10.4
+    },
+    {
+      "group": "Finishing power",
+      "share_pct": 10.2
+    },
+    {
+      "group": "Striking output",
+      "share_pct": 9.8
+    },
+    {
+      "group": "Physical",
+      "share_pct": 7.1
+    },
+    {
+      "group": "Opponent quality",
+      "share_pct": 5.6
+    },
+    {
+      "group": "Recent form",
+      "share_pct": 3.4
+    },
+    {
+      "group": "Takedown defense",
+      "share_pct": 2.2
+    },
+    {
+      "group": "Durability",
+      "share_pct": 1.7
+    },
+    {
+      "group": "Activity",
+      "share_pct": 1.5
+    },
+    {
+      "group": "Record",
+      "share_pct": 0.3
+    }
+  ],
+  "matchups": [
+    {
+      "role": "main: strong favorite, one factor on each side",
+      "fighter_a": {
+        "name": "Islam Makhachev",
+        "nickname": null,
+        "division": "Welterweight",
+        "record": "18-1-0",
+        "ufc_fights": 19,
+        "age": 35,
+        "stance": "Southpaw",
+        "height_cm": 178,
+        "reach_cm": 178
+      },
+      "fighter_b": {
+        "name": "Belal Muhammad",
+        "nickname": "Remember the Name",
+        "division": "Welterweight",
+        "record": "15-6-0",
+        "ufc_fights": 22,
+        "age": 38,
+        "stance": "Orthodox",
+        "height_cm": 180,
+        "reach_cm": 183
+      },
+      "prob_a_pct": 80.5,
+      "prob_b_pct": 19.5,
+      "favorite": "Islam Makhachev",
+      "confidence_label": "strong favorite",
+      "confidence_evidence": "In 117 test fights (2024–2026) rated 'strong favorite', the model's favorite won 84% of the time.",
+      "summary": "The model gives Islam Makhachev an estimated 80% chance of winning (strong favorite). The estimate leans toward Islam Makhachev mainly on: absorbs fewer strikes per minute, more submission wins per fight, higher Elo rating. Partly offsetting this, higher striking output favors Belal Muhammad.",
+      "factors": [
+        {
+          "headline": "Absorbs fewer strikes per minute",
+          "plain_headline": "Gets hit less",
+          "favors": "Islam Makhachev",
+          "side": "A",
+          "share_pct": 40,
+          "evidence": [
+            "Significant strikes absorbed per minute: Islam Makhachev 1.81 per min vs Belal Muhammad 3.86 per min",
+            "Striking defense: Islam Makhachev 59% vs Belal Muhammad 55%"
+          ]
+        },
+        {
+          "headline": "More submission wins per fight",
+          "plain_headline": "Wins more fights by submission",
+          "favors": "Islam Makhachev",
+          "side": "A",
+          "share_pct": 28,
+          "evidence": [
+            "Submission wins per fight: Islam Makhachev 35% vs Belal Muhammad 5%",
+            "Knockout wins per fight: Islam Makhachev 16% vs Belal Muhammad 10%"
+          ]
+        },
+        {
+          "headline": "Higher Elo rating",
+          "plain_headline": "Better results against strong opponents",
+          "favors": "Islam Makhachev",
+          "side": "A",
+          "share_pct": 21,
+          "evidence": [
+            "Elo rating: Islam Makhachev 1752 vs Belal Muhammad 1632",
+            "Strength of past opponents: Islam Makhachev 1524 vs Belal Muhammad 1520"
+          ]
+        },
+        {
+          "headline": "Higher striking output",
+          "plain_headline": "Lands more strikes",
+          "favors": "Belal Muhammad",
+          "side": "B",
+          "share_pct": 11,
+          "evidence": [
+            "Significant strikes landed per minute: Islam Makhachev 2.51 per min vs Belal Muhammad 4.24 per min"
+          ]
+        }
+      ],
+      "warnings": [],
+      "tale_of_the_tape": [
+        {
+          "label": "UFC wins",
+          "a_value": 18,
+          "b_value": 15,
+          "a_text": "18",
+          "b_text": "15"
+        },
+        {
+          "label": "UFC losses",
+          "a_value": 1,
+          "b_value": 6,
+          "a_text": "1",
+          "b_text": "6"
+        },
+        {
+          "label": "Knockout wins",
+          "a_value": 3,
+          "b_value": 2,
+          "a_text": "3",
+          "b_text": "2"
+        },
+        {
+          "label": "Submission wins",
+          "a_value": 8,
+          "b_value": 1,
+          "a_text": "8",
+          "b_text": "1"
+        },
+        {
+          "label": "Sig. strikes landed / min",
+          "a_value": 2.2708271125709167,
+          "b_value": 4.358040080544635,
+          "a_text": "2.27",
+          "b_text": "4.36"
+        },
+        {
+          "label": "Striking accuracy",
+          "a_value": 0.580091533180778,
+          "b_value": 0.4241321388577828,
+          "a_text": "58%",
+          "b_text": "42%"
+        },
+        {
+          "label": "Takedown accuracy",
+          "a_value": 0.5454545454545454,
+          "b_value": 0.359375,
+          "a_text": "55%",
+          "b_text": "36%"
+        },
+        {
+          "label": "Takedown defense",
+          "a_value": 0.9130434782608696,
+          "b_value": 0.9056603773584906,
+          "a_text": "91%",
+          "b_text": "91%"
+        },
+        {
+          "label": "Avg. fight duration",
+          "a_value": 11.750877192982458,
+          "b_value": 15.80151515151515,
+          "a_text": "11:45",
+          "b_text": "15:48"
+        }
+      ]
+    },
+    {
+      "role": "extra: clear edge",
+      "fighter_a": {
+        "name": "Valentina Shevchenko",
+        "nickname": "Bullet",
+        "division": "Women's Flyweight",
+        "record": "15-3-1",
+        "ufc_fights": 19,
+        "age": 39,
+        "stance": "Southpaw",
+        "height_cm": 165,
+        "reach_cm": 168
+      },
+      "fighter_b": {
+        "name": "Alexa Grasso",
+        "nickname": null,
+        "division": "Women's Flyweight",
+        "record": "10-5-1",
+        "ufc_fights": 16,
+        "age": 33,
+        "stance": "Orthodox",
+        "height_cm": 165,
+        "reach_cm": 168
+      },
+      "prob_a_pct": 73.6,
+      "prob_b_pct": 26.4,
+      "favorite": "Valentina Shevchenko",
+      "confidence_label": "clear edge",
+      "confidence_evidence": "In 375 test fights (2024–2026) rated 'clear edge', the model's favorite won 70% of the time.",
+      "summary": "The model gives Valentina Shevchenko an estimated 74% chance of winning (clear edge). The estimate leans toward Valentina Shevchenko mainly on: absorbs fewer strikes per minute, longer average fights, more takedowns per 15 minutes. Partly offsetting this, younger favors Alexa Grasso.",
+      "factors": [
+        {
+          "headline": "Absorbs fewer strikes per minute",
+          "plain_headline": "Gets hit less",
+          "favors": "Valentina Shevchenko",
+          "side": "A",
+          "share_pct": 37,
+          "evidence": [
+            "Significant strikes absorbed per minute: Valentina Shevchenko 2.19 per min vs Alexa Grasso 3.73 per min",
+            "Striking defense: Valentina Shevchenko 62% vs Alexa Grasso 59%"
+          ]
+        },
+        {
+          "headline": "Longer average fights",
+          "plain_headline": "Used to long, hard fights",
+          "favors": "Valentina Shevchenko",
+          "side": "A",
+          "share_pct": 28,
+          "evidence": [
+            "Average fight duration (min): Valentina Shevchenko 17.3 min vs Alexa Grasso 13.9 min",
+            "Title fights: Valentina Shevchenko 14 vs Alexa Grasso 3"
+          ]
+        },
+        {
+          "headline": "Younger",
+          "plain_headline": "Younger",
+          "favors": "Alexa Grasso",
+          "side": "B",
+          "share_pct": 22,
+          "evidence": [
+            "Age: Valentina Shevchenko 38.7 years vs Alexa Grasso 33.3 years"
+          ]
+        },
+        {
+          "headline": "More takedowns per 15 minutes",
+          "plain_headline": "Takes opponents down more often",
+          "favors": "Valentina Shevchenko",
+          "side": "A",
+          "share_pct": 14,
+          "evidence": [
+            "Takedowns per 15 minutes: Valentina Shevchenko 2.50 per 15 min vs Alexa Grasso 0.58 per 15 min"
+          ]
+        }
+      ],
+      "warnings": [],
+      "tale_of_the_tape": [
+        {
+          "label": "UFC wins",
+          "a_value": 15,
+          "b_value": 10,
+          "a_text": "15",
+          "b_text": "10"
+        },
+        {
+          "label": "UFC losses",
+          "a_value": 3,
+          "b_value": 5,
+          "a_text": "3",
+          "b_text": "5"
+        },
+        {
+          "label": "Knockout wins",
+          "a_value": 4,
+          "b_value": 1,
+          "a_text": "4",
+          "b_text": "1"
+        },
+        {
+          "label": "Submission wins",
+          "a_value": 2,
+          "b_value": 2,
+          "a_text": "2",
+          "b_text": "2"
+        },
+        {
+          "label": "Sig. strikes landed / min",
+          "a_value": 3.0364372469635628,
+          "b_value": 4.189160912324755,
+          "a_text": "3.04",
+          "b_text": "4.19"
+        },
+        {
+          "label": "Striking accuracy",
+          "a_value": 0.5263157894736842,
+          "b_value": 0.4109195402298851,
+          "a_text": "53%",
+          "b_text": "41%"
+        },
+        {
+          "label": "Takedown accuracy",
+          "a_value": 0.6153846153846154,
+          "b_value": 0.35294117647058826,
+          "a_text": "62%",
+          "b_text": "35%"
+        },
+        {
+          "label": "Takedown defense",
+          "a_value": 0.7636363636363637,
+          "b_value": 0.547945205479452,
+          "a_text": "76%",
+          "b_text": "55%"
+        },
+        {
+          "label": "Avg. fight duration",
+          "a_value": 19.066666666666666,
+          "b_value": 14.934375,
+          "a_text": "19:04",
+          "b_text": "14:56"
+        }
+      ]
+    },
+    {
+      "role": "extra: almost a coin flip",
+      "fighter_a": {
+        "name": "Merab Dvalishvili",
+        "nickname": "The Machine",
+        "division": "Bantamweight",
+        "record": "14-4-0",
+        "ufc_fights": 18,
+        "age": 36,
+        "stance": "Orthodox",
+        "height_cm": 168,
+        "reach_cm": 173
+      },
+      "fighter_b": {
+        "name": "Sean O'Malley",
+        "nickname": "Suga",
+        "division": "Bantamweight",
+        "record": "12-3-0",
+        "ufc_fights": 16,
+        "age": 32,
+        "stance": "Switch",
+        "height_cm": 180,
+        "reach_cm": 183
+      },
+      "prob_a_pct": 50.4,
+      "prob_b_pct": 49.6,
+      "favorite": "Merab Dvalishvili",
+      "confidence_label": "close to a coin flip",
+      "confidence_evidence": "In 371 test fights (2024–2026) rated 'close to a coin flip', the model's favorite won 56% of the time.",
+      "summary": "The model gives Merab Dvalishvili an estimated 50% chance of winning (close to a coin flip). The estimate leans toward Merab Dvalishvili mainly on: more takedowns per 15 minutes, longer average fights. Partly offsetting this, higher striking output favors Sean O'Malley.",
+      "factors": [
+        {
+          "headline": "More takedowns per 15 minutes",
+          "plain_headline": "Takes opponents down more often",
+          "favors": "Merab Dvalishvili",
+          "side": "A",
+          "share_pct": 39,
+          "evidence": [
+            "Takedowns per 15 minutes: Merab Dvalishvili 5.14 per 15 min vs Sean O'Malley 0.51 per 15 min",
+            "Takedown accuracy: Merab Dvalishvili 32% vs Sean O'Malley 39%"
+          ]
+        },
+        {
+          "headline": "Higher striking output",
+          "plain_headline": "Lands more strikes",
+          "favors": "Sean O'Malley",
+          "side": "B",
+          "share_pct": 26,
+          "evidence": [
+            "Significant strikes landed per minute: Merab Dvalishvili 4.34 per min vs Sean O'Malley 5.43 per min",
+            "Striking accuracy: Merab Dvalishvili 41% vs Sean O'Malley 58%"
+          ]
+        },
+        {
+          "headline": "Longer average fights",
+          "plain_headline": "Used to long, hard fights",
+          "favors": "Merab Dvalishvili",
+          "side": "A",
+          "share_pct": 19,
+          "evidence": [
+            "Average fight duration (min): Merab Dvalishvili 16.4 min vs Sean O'Malley 11.5 min",
+            "Title fights: Merab Dvalishvili 6 vs Sean O'Malley 4"
+          ]
+        },
+        {
+          "headline": "More knockout wins per fight",
+          "plain_headline": "Wins more fights by knockout",
+          "favors": "Sean O'Malley",
+          "side": "B",
+          "share_pct": 16,
+          "evidence": [
+            "Knockout wins per fight: Merab Dvalishvili 8% vs Sean O'Malley 37%"
+          ]
+        }
+      ],
+      "warnings": [],
+      "tale_of_the_tape": [
+        {
+          "label": "UFC wins",
+          "a_value": 14,
+          "b_value": 12,
+          "a_text": "14",
+          "b_text": "12"
+        },
+        {
+          "label": "UFC losses",
+          "a_value": 4,
+          "b_value": 3,
+          "a_text": "4",
+          "b_text": "3"
+        },
+        {
+          "label": "Knockout wins",
+          "a_value": 1,
+          "b_value": 7,
+          "a_text": "1",
+          "b_text": "7"
+        },
+        {
+          "label": "Submission wins",
+          "a_value": 1,
+          "b_value": 0,
+          "a_text": "1",
+          "b_text": "0"
+        },
+        {
+          "label": "Sig. strikes landed / min",
+          "a_value": 4.482953668946367,
+          "b_value": 5.969912905779889,
+          "a_text": "4.48",
+          "b_text": "5.97"
+        },
+        {
+          "label": "Striking accuracy",
+          "a_value": 0.4099887133182844,
+          "b_value": 0.6032,
+          "a_text": "41%",
+          "b_text": "60%"
+        },
+        {
+          "label": "Takedown accuracy",
+          "a_value": 0.31313131313131315,
+          "b_value": 0.42857142857142855,
+          "a_text": "31%",
+          "b_text": "43%"
+        },
+        {
+          "label": "Takedown defense",
+          "a_value": 0.7647058823529411,
+          "b_value": 0.5967741935483871,
+          "a_text": "76%",
+          "b_text": "60%"
+        },
+        {
+          "label": "Avg. fight duration",
+          "a_value": 18.006481481481483,
+          "b_value": 11.840625,
+          "a_text": "18:00",
+          "b_text": "11:50"
+        }
+      ]
+    }
+  ],
+  "brand": {
+    "background": "#0B0B0D",
+    "surface": "#17171C",
+    "border": "#2A2A31",
+    "text": "#F2F2F4",
+    "text_muted": "#A3A3AD",
+    "red_corner": "#E0242F",
+    "blue_corner": "#3D8BEF",
+    "neutral": "#8C8C96",
+    "fonts": {
+      "display": "Barlow Condensed",
+      "body": "Inter"
+    }
+  }
+}

@@ -668,6 +668,13 @@ The user's Stage 2 prompt combined the planned Stage 2 (cleaning) and Stage 3 (f
 - Fixes: explicit `ArtifactsMissingError`, pandas future-compatibility, a linear-time accent-insensitive name index.
 - User request: a name search box per corner, accent- and case-insensitive, also matching nicknames, with Enter to select and "Did you mean…?" for typos.
 
+## 12h. Stage 7 outcomes (documentation and presentation, 2026-12-08)
+
+- `README.md` rewritten, plus `PRESENTATION_GUIDE.md` (12 sections with speaking scripts) and `PROJECT_COMPLETION_REPORT.md`.
+- Remotion kit in `presentation/remotion_kit/`: an 11-scene animated slide presentation, manually advanced with no voice, with real-data JSON (`scripts/export_video_data.py`), screenshots and speaker notes. A test keeps the quoted numbers in sync with the JSON.
+- Fresh-clone verification: install, then the full pipeline, then tests. The test metrics were identical to the original run (fully reproducible).
+- 181 tests pass.
+
 ## 13. Risks and mitigations
 
 | Risk | Mitigation |

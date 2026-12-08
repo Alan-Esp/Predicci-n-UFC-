@@ -129,6 +129,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python scripts\train_model.py
 .venv\Scripts\python scripts\evaluate_model.py
 .venv\Scripts\python scripts\predict.py "Alex Pereira" "Jon Jones"
+.venv\Scripts\python scripts\export_video_data.py
 .venv\Scripts\streamlit run app.py
 .venv\Scripts\python -m pytest
 .venv\Scripts\ruff check .
